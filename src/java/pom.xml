@@ -25,24 +25,64 @@
                         <groupId>org.apache.hive</groupId>
                         <artifactId>hive-jdbc</artifactId>
                         <version>0.12.0-cdh5.1.0</version>
+                        <exclusions>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-mapper-asl</artifactId>
+                                </exclusion>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-core-asl</artifactId>
+                                </exclusion>
+                        </exclusions>
                 </dependency>
 
                 <dependency>
                     <groupId>org.apache.hadoop</groupId>
                     <artifactId>hadoop-common</artifactId>
                     <version>2.3.0-cdh5.1.0</version>
+                    <exclusions>
+                            <exclusion>
+                                    <groupId>org.codehaus.jackson</groupId>
+                                    <artifactId>jackson-mapper-asl</artifactId>
+                            </exclusion>
+                            <exclusion>
+                                    <groupId>org.codehaus.jackson</groupId>
+                                    <artifactId>jackson-core-asl</artifactId>
+                            </exclusion>
+                    </exclusions>
                 </dependency>
 
                 <dependency>
                         <groupId>org.apache.hive</groupId>
                         <artifactId>hive-metastore</artifactId>
                         <version>0.12.0-cdh5.1.0</version>
+                        <exclusions>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-mapper-asl</artifactId>
+                                </exclusion>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-core-asl</artifactId>
+                                </exclusion>
+                        </exclusions>
                 </dependency>
 
                 <dependency>
                         <groupId>org.apache.hive</groupId>
                         <artifactId>hive-service</artifactId>
                         <version>0.12.0-cdh5.1.0</version>
+                        <exclusions>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-mapper-asl</artifactId>
+                                </exclusion>
+                                <exclusion>
+                                        <groupId>org.codehaus.jackson</groupId>
+                                        <artifactId>jackson-core-asl</artifactId>
+                                </exclusion>
+                        </exclusions>
                 </dependency>
 
                 <dependency>
@@ -73,6 +113,25 @@
                         <groupId>org.slf4j</groupId>
                         <artifactId>slf4j-log4j12</artifactId>
                         <version>1.7.5</version>
+                </dependency>
+
+                <!-- Replace vulnerable jackson-mapper-asl with secure FasterXML Jackson -->
+                <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-databind</artifactId>
+                        <version>2.9.10.8</version>
+                </dependency>
+
+                <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-core</artifactId>
+                        <version>2.9.10</version>
+                </dependency>
+
+                <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-annotations</artifactId>
+                        <version>2.9.10</version>
                 </dependency>
 
         </dependencies>
